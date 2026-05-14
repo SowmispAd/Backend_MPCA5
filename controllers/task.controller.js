@@ -31,6 +31,9 @@ exports.getTasks = async (req, res) => {
     }
 
     const tasks = await Task.find();
+    if (!tasks){
+        return []
+    }
 
     // save cache
     cacheData = tasks;
